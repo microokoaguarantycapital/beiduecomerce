@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeiDu.com – social e‑commerce · regret nothing</title>
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #ff6a00;
+      --orange-dark: #d95c00;
+      --orange-light: #fff3e8;
+      --blue: #0052ff;
+      --blue-dark: #003fd1;
+      --green: #00a854;
+      --red: #e8232a;
+      --text: #1a1a2e;
+      --text-mid: #555;
+      --text-light: #999;
+      --bg: #f5f6fa;
+      --white: #ffffff;
+      --border: #e8e8ee;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.04);
+      --shadow-md: 0 6px 20px rgba(0,0,0,0.07);
+      --shadow-lg: 0 18px 48px rgba(0,0,0,0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14px; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+    /* HEADER */
+    .top-header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-row1, .header-row2 { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header-row1 { padding: 12px 0; }
+    .header-row2 { padding: 9px 0; border-top: 1px solid var(--border); }
+
+    .logo-area { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .logo-icon { background: linear-gradient(135deg, var(--orange), #ff9040); width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; font-weight: 800; transform: rotate(-4deg); box-shadow: 0 4px 12px rgba(255,106,0,0.3); }
+    .logo-text { font-size: 24px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+    .logo-text span { color: var(--orange); font-weight: 300; }
+
+    .search-wrapper { flex: 1; max-width: 580px; margin: 0 16px; }
+    .search-bar-large { display: flex; align-items: center; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius-pill); padding: 0 16px; height: 46px; width: 100%; transition: border-color 0.2s; }
+    .search-bar-large:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,106,0,0.07); }
+    .search-bar-large i { color: var(--orange); font-size: 16px; }
+    .search-bar-large input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; padding: 0 10px; font-family: inherit; color: var(--text); }
+    .search-bar-large input::placeholder { color: var(--text-light); }
+    .filter-dropdown { background: transparent; border: none; border-right: 1px solid var(--border); padding-right: 10px; margin-right: 10px; font-size: 13px; color: var(--text-mid); cursor: pointer; font-family: inherit; }
+
+    .header-icons { display: flex; gap: 20px; font-size: 18px; color: var(--text-mid); align-items: center; flex-shrink: 0; }
+    .header-icons i { cursor: pointer; transition: color 0.2s; }
+    .header-icons i:hover { color: var(--orange); }
+    .cart-badge { position: relative; }
+    .cart-badge::after { content: '0'; position: absolute; top: -7px; right: -9px; background: var(--orange); color: white; font-size: 10px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .flag-trigger { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 14px; font-weight: 500; }
+
+    .all-categories { background: var(--orange-light); padding: 7px 16px; border-radius: var(--radius-pill); display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--orange); transition: background 0.2s; }
+    .all-categories:hover { background: #ffe0c5; }
+    .all-categories i { font-size: 14px; }
+
+    .nav-links-row2 { display: flex; gap: 28px; font-weight: 600; align-items: center; text-transform: uppercase; font-size: 13px; letter-spacing: 0.3px; }
+    .nav-links-row2 a { text-decoration: none; color: var(--text-mid); transition: color 0.2s; }
+    .nav-links-row2 a:hover { color: var(--orange); }
+    /* removed .live-link and .staycation-link styles because those elements are gone */
+    .live-dot { display: inline-block; width: 7px; height: 7px; background: #e1251b; border-radius: 50%; animation: pd 1.5s infinite; }
+    @keyframes pd { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.25)} }
+
+    .new-badge { background: var(--orange); color: white; font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* MEGA MENU */
+    .mega-menu-item { position: relative; }
+    .mega-menu { position: absolute; top: 44px; left: 0; width: 860px; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 28px; display: none; grid-template-columns: repeat(4, 1fr); gap: 20px; z-index: 1000; border: 1px solid var(--border); }
+    .mega-menu-item:hover .mega-menu { display: grid; }
+    .mega-col h4 { font-size: 12px; font-weight: 700; margin-bottom: 13px; color: var(--orange); border-bottom: 2px solid var(--orange-light); padding-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .mega-col ul { list-style: none; }
+    .mega-col li { margin-bottom: 10px; font-size: 13px; display: flex; align-items: center; gap: 9px; color: var(--text-mid); }
+    .mega-col i { width: 20px; color: var(--blue); font-size: 12px; }
+    .mega-col a { text-decoration: none; color: var(--text-mid); transition: color 0.2s; }
+    .mega-col a:hover { color: var(--orange); }
+
+    /* HERO */
+    .hero { background: linear-gradient(145deg, #fffaf5, #fff3e6); border-radius: var(--radius-lg); margin: 28px 0; padding: 36px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; box-shadow: 0 4px 20px rgba(255,106,0,0.07); gap: 20px; border: 1px solid #ffe0c5; }
+    .hero-ad-card { background: linear-gradient(135deg, #0052ff, #4d89ff); color: white; border-radius: var(--radius-md); padding: 20px 18px; min-width: 175px; text-align: center; box-shadow: 0 12px 28px rgba(0,82,255,0.22); }
+    .hero-ad-card i { font-size: 30px; margin-bottom: 8px; display: block; }
+    .hero-ad-card .ad-title { font-weight: 700; font-size: 17px; margin-bottom: 3px; }
+    .hero-ad-card .ad-sub { font-size: 12px; opacity: 0.88; }
+    .hero h1 { font-size: 38px; font-weight: 800; line-height: 1.2; color: var(--text); flex: 1; }
+    .hero h1 span { color: var(--orange); display: block; font-size: 21px; font-weight: 400; margin-top: 8px; opacity: 0.8; }
+    .hero .cta-btn { background: linear-gradient(135deg, var(--blue), #3a6eff); color: white; padding: 14px 38px; border-radius: var(--radius-pill); font-size: 17px; font-weight: 600; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(0,82,255,0.22); transition: all 0.2s; font-family: inherit; }
+    .hero .cta-btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    /* AD BANNER */
+    .ad-banner { width: 100%; background: #000; margin: 24px 0; border-radius: var(--radius-lg); overflow: hidden; position: relative; box-shadow: var(--shadow-md); }
+    .banner-slides { display: flex; transition: transform 0.5s ease; }
+    .banner-slide { min-width: 100%; height: 185px; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; color: white; text-shadow: 0 3px 10px rgba(0,0,0,0.4); letter-spacing: -0.3px; }
+    .banner-controls { position: absolute; bottom: 18px; right: 24px; display: flex; gap: 8px; }
+    .banner-dots { position: absolute; bottom: 18px; left: 24px; display: flex; gap: 10px; }
+    .dot { width: 10px; height: 10px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; transition: all 0.2s; }
+    .dot.active { background: white; transform: scale(1.3); }
+    .arrow { background: rgba(0,0,0,0.4); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; transition: background 0.2s; backdrop-filter: blur(4px); }
+    .arrow:hover { background: rgba(0,0,0,0.65); }
+
+    /* PILLARS */
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 40px 0; }
+    .pillar-card { background: var(--white); border-radius: var(--radius-lg); padding: 26px 20px 22px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.2s; }
+    .pillar-card:hover { box-shadow: 0 16px 36px rgba(255,106,0,0.09); border-color: rgba(255,106,0,0.18); transform: translateY(-2px); }
+    .pillar-icon { font-size: 26px; background: var(--orange-light); width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--orange); }
+    .pillar-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 13px; line-height: 1.25; }
+    .pillar-sub { list-style: none; }
+    .pillar-sub li { margin-bottom: 10px; font-size: 13px; color: var(--text-mid); display: flex; align-items: center; gap: 9px; }
+    .pillar-sub i { color: var(--green); width: 18px; font-size: 12px; }
+    .pillar-sub .free-gift-tag { background: #ffefd0; color: #a05800; font-size: 10px; padding: 2px 7px; border-radius: var(--radius-pill); margin-left: 5px; font-weight: 600; }
+
+    /* WEEKLY BAR */
+    .weekly-bar { background: var(--white); border-radius: var(--radius-pill); padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; box-shadow: var(--shadow-sm); margin: 32px 0 14px; border: 1px solid var(--border); gap: 14px; }
+    .weekly-title { font-weight: 700; font-size: 17px; color: var(--text); }
+    .weekly-title i { color: var(--orange); margin-right: 7px; }
+    .days { display: flex; gap: 18px; font-weight: 600; }
+    .day { text-align: center; font-size: 12px; color: var(--text-light); }
+    .day .badge { background: #f0f0f5; border-radius: var(--radius-pill); padding: 3px 10px; margin-top: 4px; font-size: 10px; color: var(--text-mid); font-weight: 500; }
+    .day.highlight .badge { background: var(--orange); color: white; }
+    .day.highlight { color: var(--orange); font-weight: 700; }
+
+    /* ANNOUNCEMENTS */
+    .announcements-section { margin: 32px 0; }
+    .announcement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+    .announcement-card { background: var(--white); border-radius: var(--radius-lg); padding: 22px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.2s; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .announcement-card:hover { box-shadow: 0 14px 30px rgba(255,106,0,0.08); border-color: rgba(255,106,0,0.15); transform: translateY(-2px); }
+    .announcement-card i { font-size: 28px; color: var(--orange); margin-bottom: 13px; background: var(--orange-light); width: 62px; height: 62px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .announcement-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .announcement-card p { color: var(--text-light); font-size: 13px; line-height: 1.6; }
+
+    /* SECTION TITLES */
+    .section-title { font-size: 21px; font-weight: 700; margin: 32px 0 14px; display: flex; align-items: center; gap: 10px; }
+    .section-title i { color: var(--orange); font-size: 22px; }
+
+    /* PRODUCT GRID & CARDS */
+    .product-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .product-card { background: var(--white); border-radius: var(--radius-md); padding: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: all 0.18s; position: relative; display: flex; flex-direction: column; }
+    .product-card:hover { box-shadow: 0 10px 26px rgba(0,0,0,0.08); transform: translateY(-2px); border-color: #ddd; }
+    .product-img { background: var(--bg); height: 118px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 34px; color: #b8c0cc; margin-bottom: 11px; }
+    .product-original { text-decoration: line-through; font-size: 12px; color: #bbb; }
+    .product-price { font-size: 19px; font-weight: 700; color: var(--red); }
+    .product-price small { font-size: 12px; font-weight: 400; color: var(--text-mid); }
+    .badge-discount { background: var(--red); color: white; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill); display: inline-block; margin: 5px 0; }
+    .gift-icon { background: var(--green); color: white; border-radius: var(--radius-pill); padding: 2px 8px; font-size: 10px; display: inline-flex; align-items: center; gap: 3px; margin-left: 5px; font-weight: 500; }
+    .treasure-tag { background: #ffd700; color: #7a4f00; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill); }
+    .rating { color: #ffb800; font-size: 12px; margin: 4px 0; }
+    .rating span { color: var(--text-light); font-size: 11px; margin-left: 3px; }
+    .stock-status { font-size: 11px; color: var(--green); font-weight: 600; }
+    .shipping-info { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+    .cta-small { background: linear-gradient(135deg, var(--blue), #3a6eff); color: white; border: none; border-radius: var(--radius-pill); padding: 6px 14px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+    .cta-small:hover { background: var(--blue-dark); }
+    .chat-icon { color: var(--orange); font-size: 17px; cursor: pointer; transition: transform 0.2s; }
+    .chat-icon:hover { transform: scale(1.15); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0; }
+    .badge { background: #f2f4f8; padding: 2px 7px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 600; color: var(--text-mid); }
+    .badge.flash { background: linear-gradient(135deg, var(--orange), #ff9640); color: white; animation: pbadge 1.2s infinite; }
+    @keyframes pbadge { 0%,100%{opacity:1} 50%{opacity:.75} }
+    .badge.limited { background: var(--red); color: white; }
+
+    /* PROMISE BOX */
+    .promise-box { background: linear-gradient(135deg, #1a2240, #1e2a41); color: white; border-radius: var(--radius-pill); padding: 26px 40px; margin: 40px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .promise-text h3 { font-size: 24px; font-weight: 700; margin-bottom: 7px; }
+    .promise-text p { opacity: 0.85; font-size: 14px; }
+    .promise-badge { background: var(--orange); padding: 13px 24px; border-radius: 60px; font-weight: 700; font-size: 16px; box-shadow: 0 6px 0 var(--orange-dark); }
+
+    /* FOOTER */
+    footer { background: var(--white); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 44px 0 28px; margin-top: 52px; border-top: 1px solid var(--border); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr; gap: 28px; margin-bottom: 36px; }
+    .footer-col p { color: var(--text-light); margin: 14px 0; font-size: 13px; line-height: 1.7; }
+    .footer-logo { font-size: 24px; font-weight: 800; color: var(--orange); }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { text-decoration: none; color: var(--text-mid); font-size: 13px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 14px; color: var(--text); text-transform: uppercase; }
+    .newsletter input { padding: 10px 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--border); width: 100%; margin: 10px 0; font-family: inherit; font-size: 13px; color: var(--text); outline: none; transition: border-color 0.2s; }
+    .newsletter input:focus { border-color: var(--orange); }
+    .subscribe-btn { background: linear-gradient(135deg, var(--blue), #3a6eff); color: white; border: none; padding: 10px 22px; border-radius: var(--radius-pill); font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+    .subscribe-btn:hover { background: var(--blue-dark); }
+    .app-icons i { font-size: 26px; margin-right: 14px; color: var(--text-mid); }
+    .social i { font-size: 21px; margin-right: 16px; color: var(--text-light); transition: color 0.2s; }
+    .social i:hover { color: var(--orange); }
+    .copyright { text-align: center; border-top: 1px solid var(--border); padding-top: 22px; color: var(--text-light); font-size: 12px; }
+    hr { opacity: 0.15; }
+
+    /* FLOATING TOOLBAR */
+    .floating-toolbar { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); background: var(--white); border-radius: 30px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; padding: 10px 0; width: 50px; align-items: center; z-index: 99; border: 1px solid var(--border); }
+    .floating-toolbar i { font-size: 17px; color: var(--text-mid); margin: 10px 0; cursor: pointer; transition: color 0.2s; }
+    .floating-toolbar i:hover { color: var(--orange); }
+    .back-to-top { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 10px; width: 100%; text-align: center; }
+
+    /* DRAWER */
+    .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.35); z-index: 200; opacity: 0; visibility: hidden; transition: 0.3s; backdrop-filter: blur(2px); }
+    .drawer-overlay.active { opacity: 1; visibility: visible; }
+    .account-drawer { position: fixed; top: 0; right: -340px; width: 310px; height: 100%; background: var(--white); box-shadow: -6px 0 36px rgba(0,0,0,0.1); z-index: 201; transition: right 0.3s ease; padding: 28px 20px; overflow-y: auto; }
+    .account-drawer.open { right: 0; }
+    .drawer-header { display: flex; align-items: center; gap: 13px; margin-bottom: 24px; }
+    .drawer-header i { font-size: 26px; color: var(--orange); }
+    .drawer-header .sign-in-btn { background: var(--orange); color: white; border: none; padding: 8px 18px; border-radius: var(--radius-pill); font-weight: 600; cursor: pointer; font-family: inherit; font-size: 13px; transition: background 0.2s; }
+    .drawer-header .sign-in-btn:hover { background: var(--orange-dark); }
+    .drawer-header .register-link { color: var(--text-light); font-size: 13px; cursor: pointer; }
+    .drawer-menu { list-style: none; }
+    .drawer-menu li { display: flex; align-items: center; gap: 13px; padding: 12px 0; border-bottom: 1px solid var(--border); color: var(--text-mid); cursor: pointer; font-size: 13px; transition: color 0.2s; }
+    .drawer-menu li i { width: 20px; color: var(--orange); font-size: 13px; }
+    .drawer-menu li:hover { color: var(--orange); }
+
+    /* MODAL */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 300; opacity: 0; visibility: hidden; transition: 0.3s; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .region-modal { background: var(--white); border-radius: var(--radius-lg); padding: 36px; width: 90%; max-width: 460px; box-shadow: 0 32px 72px rgba(0,0,0,0.16); }
+    .region-modal h3 { font-size: 21px; font-weight: 700; margin-bottom: 22px; }
+    .region-row { margin-bottom: 16px; }
+    .region-row label { font-weight: 600; display: block; margin-bottom: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-mid); }
+    .region-select { width: 100%; padding: 10px 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--border); background: var(--white); font-size: 14px; cursor: pointer; font-family: inherit; color: var(--text); outline: none; transition: border-color 0.2s; }
+    .region-select:focus { border-color: var(--orange); }
+    .save-btn { background: linear-gradient(135deg, var(--orange), #ff8c30); color: white; border: none; padding: 13px 28px; border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; width: 100%; cursor: pointer; margin-top: 18px; font-family: inherit; transition: all 0.2s; }
+    .save-btn:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .close-modal { float: right; font-size: 24px; cursor: pointer; color: var(--text-light); line-height: 1; }
+    .close-modal:hover { color: var(--text); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .pillars { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .mega-menu { width: 580px; left: -180px; }
+      .announcement-grid { grid-template-columns: repeat(2, 1fr); }
+      .header-row1, .header-row2 { flex-direction: column; align-items: stretch; }
+      .search-wrapper { max-width: 100%; margin: 8px 0; }
+      .nav-links-row2 { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .announcement-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 26px; }
+    }
+
+    /* ---------- UPDATE 1: HEADER CENTER POSITIONING (BeiDu.com only) ---------- */
+    .top-header {
+      padding: 0 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .header-row1 {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: #FF7A00;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      box-shadow: none;
+      transform: none;
+    }
+    .logo-text {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1E1E1E;
+    }
+    .logo-text span {
+      color: #FF7A00;
+    }
+    .search-wrapper {
+      flex: 1;
+      max-width: 600px;
+      margin: 0 20px;
+    }
+    .search-bar-large {
+      background: #F3F4F6;
+      border-radius: 40px;
+      height: 48px;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      box-shadow: none;
+    }
+    .search-bar-large select,
+    .search-bar-large input {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+    .search-bar-large select {
+      font-weight: 500;
+      width: auto;
+    }
+    .search-bar-large input {
+      width: 400px;
+    }
+    .search-bar-large input::placeholder {
+      color: #999;
+      content: "Search products, staycations, live deals";
+    }
+    .search-bar-large:focus-within {
+      box-shadow: 0 0 0 3px rgba(255,122,0,0.15);
+    }
+    /* CTA buttons */
+    .nav-links-row2 {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+    .nav-links-row2 a:first-child {
+      background: #FF7A00;
+      color: white;
+      border-radius: 30px;
+      padding: 10px 22px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+      border: none;
+      text-transform: none;
+      font-size: 14px;
+    }
+    .nav-links-row2 a:first-child:hover {
+      background: #e96d00;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(255,122,0,0.25);
+    }
+    .nav-links-row2 a:nth-child(2) {
+      background: #18B663;
+      color: white;
+      border-radius: 30px;
+      padding: 10px 22px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+      border: none;
+      text-transform: none;
+      font-size: 14px;
+    }
+    .nav-links-row2 a:nth-child(2):hover {
+      background: #149a53;
+      box-shadow: 0 6px 14px rgba(24,182,99,0.25);
+    }
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    @media (max-width: 992px) {
+      .search-bar-large input {
+        width: 250px;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links-row2 a {
+        display: none; /* hide CTA buttons on mobile */
+      }
+      .top-header {
+        padding: 0 20px;
+      }
+      .search-bar-large input {
+        width: 180px;
+      }
+    }
+
+    /* ---------- PRODUCT CARD INCENTIVES (BeiDu.com) ---------- */
+    .social-proof {
+      display: inline-block;
+      background: #f0f0f5;
+      color: #1a1a2e;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 30px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .trust-badge {
+      display: inline-block;
+      background: #d4edda;
+      color: #155724;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 30px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .shipping-hook {
+      display: inline-block;
+      background: #cce5ff;
+      color: #004085;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 30px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .urgency-hook {
+      display: inline-block;
+      background: #fff3cd;
+      color: #856404;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 30px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .discount-hook {
+      display: inline-block;
+      background: #f8d7da;
+      color: #721c24;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 30px;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="container">
+      <div class="header-row1">
+        <div class="logo-area">
+          <div class="logo-icon">B</div>
+          <div class="logo-text">BeiDu<span>.com</span></div>
+        </div>
+        <div class="search-wrapper">
+          <div class="search-bar-large">
+            <i class="fas fa-search"></i>
+            <select class="filter-dropdown">
+              <option>All</option><option>Goods</option><option>Services</option><option>Staycation</option><option>Live</option>
+            </select>
+            <input type="text" placeholder="Search products, staycations, live deals">
+          </div>
+        </div>
+        <div class="header-icons">
+          <div class="flag-trigger" id="regionTrigger"><i class="fas fa-flag"></i> <span>🇰🇪</span></div>
+          <i class="far fa-user" id="userIcon"></i>
+          <div class="cart-badge"><i class="fas fa-shopping-cart"></i></div>
+        </div>
+      </div>
+
+      <div class="header-row2">
+        <div class="all-categories mega-menu-item">
+          <i class="fas fa-bars"></i> All Categories
+          <div class="mega-menu">
+            <div class="mega-col">
+              <h4>🛍 E‑Commerce</h4>
+              <ul>
+                <li><i class="fas fa-mobile-alt"></i> Electronics</li>
+                <li><i class="fas fa-tshirt"></i> Fashion</li>
+                <li><i class="fas fa-shoe-prints"></i> Shoes & Bags</li>
+                <li><i class="fas fa-clock"></i> Watches</li>
+                <li><i class="fas fa-dumbbell"></i> Sports</li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>🏠 Home & Living</h4>
+              <ul>
+                <li><i class="fas fa-couch"></i> Furniture</li>
+                <li><i class="fas fa-blender"></i> Appliances</li>
+                <li><i class="fas fa-paw"></i> Pet Supplies</li>
+                <li><i class="fas fa-seedling"></i> Garden</li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>🎁 Specials</h4>
+              <ul>
+                <li><i class="fas fa-bolt"></i> Flash Sales</li>
+                <li><i class="fas fa-gift"></i> Free Gift Items</li>
+                <li><i class="fas fa-hand-holding-heart"></i> Donated Items</li>
+                <li><i class="fas fa-star"></i> Treasure Picks</li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h4>🌍 Services</h4>
+              <ul>
+                <li><i class="fas fa-plane"></i> Travel</li>
+                <li><i class="fas fa-ticket-alt"></i> Ticketing</li>
+                <li><i class="fas fa-bullhorn"></i> Advertising</li>
+                <li><i class="fas fa-store"></i> Seller Center</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODIFIED HEADER LINKS -->
+        <div class="nav-links-row2">
+          <a href="#">Sell on BeiDu - Million of visitors</a>
+          <a href="#">Do Good - Donate today</a>
+        </div>
+
+        <!-- old staycation link removed -->
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div class="hero-ad-card">
+        <i class="fas fa-tag"></i>
+        <div class="ad-title">Extra 10% off</div>
+        <div class="ad-sub">for first order · code: WELCOME10</div>
+      </div>
+      <div>
+        <h1>The Smart Way to Recover <span>turn regrets into rewards</span></h1>
+        <button class="cta-btn">Start selling →</button>
+      </div>
+      <div style="font-size:96px; opacity:0.12;">🛍️</div>
+    </section>
+
+    <div class="ad-banner">
+      <div class="banner-slides" id="bannerSlides">
+        <div class="banner-slide" style="background-image: linear-gradient(90deg, #ff6a00, #ffb347);">🔥 Discount Thursday: up to 80% off</div>
+        <div class="banner-slide" style="background-image: linear-gradient(90deg, #0052ff, #6aa0ff);">⚡ Flash Auction: iPhones from KShs 99</div>
+        <div class="banner-slide" style="background-image: linear-gradient(90deg, #00a854, #66d48b);">💝 Donation drive: double impact</div>
+        <div class="banner-slide" style="background-image: linear-gradient(90deg, #ff3333, #ff8a8a);">🎁 Free gift with every purchase</div>
+      </div>
+      <div class="banner-dots" id="bannerDots"></div>
+      <div class="banner-controls">
+        <div class="arrow" id="prevArrow"><i class="fas fa-chevron-left"></i></div>
+        <div class="arrow" id="nextArrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+    </div>
+
+    <section class="pillars">
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fas fa-tag"></i></div>
+        <h3>SELL <br>SOMETHING</h3>
+        <ul class="pillar-sub">
+          <li><i class="fas fa-frown-open"></i> Regret buys <span class="free-gift-tag">receipt ok</span></li>
+          <li><i class="fas fa-gavel"></i> Auctions</li>
+          <li><i class="fas fa-heart"></i> Give away</li>
+          <li><i class="fas fa-cubes"></i> Bulk items</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fas fa-search"></i></div>
+        <h3>BUY <br>SOMETHING</h3>
+        <ul class="pillar-sub">
+          <li><i class="fas fa-bolt"></i> Amazing deals</li>
+          <li><i class="fas fa-gift"></i> Free/cheap</li>
+          <li><i class="fas fa-map-marker-alt"></i> Local sellers</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fas fa-coins"></i></div>
+        <h3>EARN <br>MONEY</h3>
+        <ul class="pillar-sub">
+          <li><i class="fas fa-bullhorn"></i> Promoter</li>
+          <li><i class="fas fa-tools"></i> Refurbishing</li>
+          <li><i class="fas fa-store"></i> Pickup host</li>
+        </ul>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="fas fa-seedling"></i></div>
+        <h3>DO <br>GOOD</h3>
+        <ul class="pillar-sub">
+          <li><i class="fas fa-hand-holding-heart"></i> Donate</li>
+          <li><i class="fas fa-hands-helping"></i> Volunteer</li>
+          <li><i class="fas fa-recycle"></i> Renewed Treasures</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="weekly-bar">
+      <div class="weekly-title"><i class="fas fa-calendar-alt"></i> BeiDu Thrills</div>
+      <div class="days">
+        <div class="day">MON<div class="badge">Free Gift</div></div>
+        <div class="day">TUE<div class="badge">Treasure</div></div>
+        <div class="day">WED<div class="badge">Hustle</div></div>
+        <div class="day highlight">THU<div class="badge">🔥 DISCOUNT</div></div>
+        <div class="day highlight">FRI<div class="badge">⚡ FLASH</div></div>
+        <div class="day">SAT<div class="badge">Local</div></div>
+        <div class="day highlight">SUN<div class="badge">✨ NEW SELLER</div></div>
+      </div>
+    </section>
+
+    <div class="announcements-section">
+      <div class="section-title"><i class="fas fa-bullhorn"></i> Announcements &amp; News</div>
+      <div class="announcement-grid">
+        <div class="announcement-card">
+          <i class="fas fa-gift"></i>
+          <h4>Holiday Special</h4>
+          <p>Celebrate with extra discounts! Use code HAPPY10.</p>
+        </div>
+        <div class="announcement-card">
+          <i class="fas fa-calendar-alt"></i>
+          <h4>International Women's Day</h4>
+          <p>Support women-owned shops – special badges.</p>
+        </div>
+        <div class="announcement-card">
+          <i class="fas fa-newspaper"></i>
+          <h4>New Feature: BeiDu Staycation</h4>
+          <p>List your short-stay rentals now.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title"><i class="fas fa-fire"></i> Discount Playground · Thursday warm-up</div>
+    <section class="product-grid">
+      <!-- Card 1 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-tshirt"></i></div><span class="badge-discount">-62%</span><div><span class="product-original">KShs 45.00</span> <span class="product-price">KShs 17<small>.99</small></span></div><div style="margin:5px 0;font-size:13px;">Floral dress · regret</div><div><i class="fas fa-gift" style="color:var(--green)"></i><span class="gift-icon"><i class="fas fa-tag"></i> free airtime</span></div><div class="badge-row"><span class="social-proof">🔥 200+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">⚡ Arrives in 2–3 Days</span></div></div>
+      <!-- Card 2 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-headphones"></i></div><span class="badge-discount">-55%</span><div><span class="product-original">KShs 89.00</span> <span class="product-price">KShs 40<small>.00</small></span></div><div style="font-size:13px;">Bluetooth speaker · scratch</div><div><span class="treasure-tag"><i class="fas fa-star"></i> treasure hunt</span></div><div class="badge-row"><span class="social-proof">🔥 150+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🔥 Hot Right Now</span></div></div>
+      <!-- Card 3 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-mobile-alt"></i></div><span class="badge-discount">-72%</span><div><span class="product-original">KShs 320.00</span> <span class="product-price">KShs 89<small>.99</small></span></div><div style="font-size:13px;">iPhone X · cracked back</div><div><i class="fas fa-bolt" style="color:var(--blue)"></i> flash auction</div><div class="badge-row"><span class="social-proof">🔥 5,000+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🚀 Priority Shipping Activated</span></div></div>
+      <!-- Card 4 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-shoe-prints"></i></div><span class="badge-discount">-43%</span><div><span class="product-original">KShs 32.00</span> <span class="product-price">KShs 18<small>.25</small></span></div><div style="font-size:13px;">Running shoes · wrong size</div><div><i class="fas fa-gift" style="color:var(--green)"></i><span class="gift-icon">free socks</span></div><div class="badge-row"><span class="social-proof">🔥 500+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">⏳ Limited Stock</span></div></div>
+      <!-- Card 5 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-couch"></i></div><span class="badge-discount">-81%</span><div><span class="product-original">KShs 120.00</span> <span class="product-price">KShs 22<small>.80</small></span></div><div style="font-size:13px;">Mini lamp · box damage</div><div class="badge-row"><span class="social-proof">🔥 2,000+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🕒 Next-Day Delivery Available</span></div></div>
+    </section>
+
+    <div class="section-title"><i class="far fa-frown"></i> <span style="font-size:0.64em;color:var(--text-light);font-weight:400;">(Resale Unsatisfied/Regret Online Buys.)</span> Regret Relief · just listed</div>
+    <section class="product-grid">
+      <!-- Card 1 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-clock"></i></div><span class="badge-discount">-50%</span><div><span class="product-original">KShs 60.00</span> <span class="product-price">KShs 30<small>.00</small></span></div><div style="font-size:13px;">Smartwatch (wrong colour)</div><div><span class="gift-icon"><i class="fas fa-receipt"></i> receipt</span></div><div class="badge-row"><span class="social-proof">🔥 300+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">⚡ Same-Day Dispatch</span></div></div>
+      <!-- Card 2 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-robot"></i></div><span class="badge-discount">-68%</span><div><span class="product-original">KShs 150.00</span> <span class="product-price">KShs 48<small>.00</small></span></div><div style="font-size:13px;">Robot vacuum · missing part</div><div><i class="fas fa-gavel"></i> auction ends 2h</div><div class="badge-row"><span class="social-proof">🔥 10,000+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🛑 Only 5 Left</span></div></div>
+      <!-- Card 3 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-drumstick-bite"></i></div><span class="badge-discount">-35%</span><div><span class="product-original">KShs 25.00</span> <span class="product-price">KShs 16<small>.25</small></span></div><div style="font-size:13px;">Air fryer · unused, regret</div><div><span class="treasure-tag">⚡ thunder boost</span></div><div class="badge-row"><span class="social-proof">🔥 1,200+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">💥 Selling Fast</span></div></div>
+      <!-- Card 4 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-camera"></i></div><span class="badge-discount">-70%</span><div><span class="product-original">KShs 210.00</span> <span class="product-price">KShs 63<small>.00</small></span></div><div style="font-size:13px;">Digital camera · scratched</div><div class="badge-row"><span class="social-proof">🔥 8,000+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🚀 Priority Shipping Activated</span></div></div>
+      <!-- Card 5 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-gift"></i></div><span class="badge-discount">-90%</span><div><span class="product-original">KShs 40.00</span> <span class="product-price">KShs 4<small>.00</small></span></div><div style="font-size:13px;">Mystery gift box</div><div><span class="gift-icon">+ gift inside</span></div><div class="badge-row"><span class="social-proof">🔥 20,000+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🔥 Flash Deal Ends Soon</span></div></div>
+    </section>
+
+    <div class="section-title"><i class="fas fa-hands"></i> Circle of Good · donate &amp; renewed</div>
+    <section class="product-grid">
+      <!-- Card 1 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-baby-carriage"></i></div><span class="badge-discount">💝 donation</span><div><span class="product-price">KShs 0</span> <span style="color:var(--green);font-size:13px;">free</span></div><div style="font-size:13px;">Baby clothes bundle</div><div style="font-size:12px;color:var(--text-light)">outgrown · heart badge</div><div class="badge-row"><span class="social-proof">🔥 600+ Donated</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🕒 Next-Day Delivery Available</span></div></div>
+      <!-- Card 2 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-book"></i></div><span class="badge-discount">refurb</span><div><span class="product-price">KShs 8<small>.50</small></span></div><div style="font-size:13px;">Renewed books (set)</div><div><i class="fas fa-leaf" style="color:var(--green)"></i> community sale</div><div class="badge-row"><span class="social-proof">🔥 450+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">👀 124 People Viewing</span></div></div>
+      <!-- Card 3 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-bicycle"></i></div><div><span class="product-price">KShs 15</span></div><div style="font-size:13px;">Kids bike · refurbished</div><div><span class="gift-icon">free bell</span></div><div class="badge-row"><span class="social-proof">🔥 800+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">⚡ Same-Day Dispatch</span></div></div>
+      <!-- Card 4 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-cat"></i></div><span class="badge-discount">donation</span><div><span class="product-price">KShs 0</span></div><div style="font-size:13px;">Pet carrier · give away</div><div style="font-size:12px;color:var(--text-light)">local pickup only</div><div class="badge-row"><span class="social-proof">🔥 120+ Given</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🎯 Today’s Pick</span></div></div>
+      <!-- Card 5 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-laptop"></i></div><span class="badge-discount">-75%</span><div><span class="product-original">KShs 400</span> <span class="product-price">KShs 99</span></div><div style="font-size:13px;">Refurbished laptop</div><div style="font-size:12px;color:var(--text-light)">30-day promise</div><div class="badge-row"><span class="social-proof">🔥 3,500+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🚀 Priority Shipping Activated</span></div></div>
+    </section>
+
+    <div class="section-title"><i class="fas fa-chart-line"></i> Trending Now</div>
+    <section class="product-grid">
+      <!-- Card 1 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-headphones"></i></div><div class="badge-row"><span class="badge flash">⚡ FLASH SALE</span><span class="badge limited">⏳ Ending Soon</span></div><div class="rating">★★★★☆ <span>(128 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Sony WH-1000XM4</div><div><span class="product-original">KShs 350</span> <span class="product-price">KShs 199<small>.99</small></span></div><div class="stock-status">🔥 Only 3 left!</div><div class="shipping-info">🚚 Free shipping</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 2,300+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span></div></div>
+      <!-- Card 2 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-mobile-alt"></i></div><div class="badge-row"><span class="badge">🎁 Free Gift</span></div><div class="rating">★★★★★ <span>(2.3k reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">iPhone 13 · 128GB</div><div><span class="product-original">KShs 699</span> <span class="product-price">KShs 589<small>.00</small></span></div><div class="stock-status">✅ In stock</div><div class="shipping-info">⚡ Fast shipping</div><div class="card-footer"><button class="cta-small">Buy now</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 12,000+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🔥 Hot Right Now</span></div></div>
+      <!-- Card 3 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-tshirt"></i></div><div class="badge-row"><span class="badge">💝 Donated Item</span></div><div class="rating">★★★☆☆ <span>(45 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Nike hoodie · gently used</div><div><span class="product-original">KShs 89</span> <span class="product-price">KShs 24<small>.99</small></span></div><div class="stock-status">Only 2 left</div><div class="shipping-info">🚚 KShs 3.99 shipping</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 900+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span></div></div>
+      <!-- Card 4 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-clock"></i></div><div class="badge-row"><span class="badge">🎟️ Coupon</span><span class="badge flash">🔥 DISCOUNT</span></div><div class="rating">★★★★☆ <span>(330 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Fossil Gen 6 smartwatch</div><div><span class="product-original">KShs 299</span> <span class="product-price">KShs 179<small>.50</small></span></div><div class="stock-status">10+ sold today</div><div class="shipping-info">⚡ Free shipping</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 4,500+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">⚡ Arrives in 2–3 Days</span></div></div>
+      <!-- Card 5 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-couch"></i></div><div class="badge-row"><span class="badge">🏆 Best Seller</span></div><div class="rating">★★★★★ <span>(4.1k reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Ergonomic office chair</div><div><span class="product-original">KShs 220</span> <span class="product-price">KShs 129<small>.99</small></span></div><div class="stock-status">✅ In stock</div><div class="shipping-info">🚚 Free shipping</div><div class="card-footer"><button class="cta-small">Buy now</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 7,200+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">⏳ Limited Stock</span></div></div>
+      <!-- Card 6 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-dog"></i></div><div class="badge-row"><span class="badge">💝 Donated</span><span class="badge">🆕 New</span></div><div class="rating">★★★★☆ <span>(57 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Pet carrier · like new</div><div><span class="product-original">KShs 45</span> <span class="product-price">KShs 12<small>.99</small></span></div><div class="stock-status">Only 1 left</div><div class="shipping-info">🚚 Local pickup</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 180+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span></div></div>
+    </section>
+
+    <div class="section-title"><i class="fas fa-users"></i> Customers Also Bought</div>
+    <section class="product-grid">
+      <!-- Card 1 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-camera"></i></div><div class="badge-row"><span class="badge flash">⚡ FLASH</span><span class="badge">🎁 Free Gift</span></div><div class="rating">★★★★☆ <span>(670 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Canon EOS M50</div><div><span class="product-original">KShs 650</span> <span class="product-price">KShs 499<small>.00</small></span></div><div class="stock-status">8 left</div><div class="shipping-info">⚡ Expedited</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 2,800+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🚀 Priority Shipping Activated</span></div></div>
+      <!-- Card 2 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-gamepad"></i></div><div class="badge-row"><span class="badge flash">🔥 DISCOUNT</span></div><div class="rating">★★★★☆ <span>(1.2k reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">PS5 Controller</div><div><span class="product-original">KShs 70</span> <span class="product-price">KShs 49<small>.99</small></span></div><div class="stock-status">15 sold today</div><div class="shipping-info">🚚 KShs 4.99</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 6,500+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🔥 Hot Right Now</span></div></div>
+      <!-- Card 3 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-laptop"></i></div><div class="badge-row"><span class="badge">🏆 Best Seller</span><span class="badge">🆕 New</span></div><div class="rating">★★★★★ <span>(3.8k reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">MacBook Air M1</div><div><span class="product-original">KShs 999</span> <span class="product-price">KShs 849<small>.00</small></span></div><div class="stock-status">✅ In stock</div><div class="shipping-info">⚡ Free shipping</div><div class="card-footer"><button class="cta-small">Buy now</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 15,000+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">⚡ Arrives in 2–3 Days</span></div></div>
+      <!-- Card 4 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-shoe-prints"></i></div><div class="badge-row"><span class="badge">🎟️ Coupon</span></div><div class="rating">★★★☆☆ <span>(289 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Adidas Ultraboost</div><div><span class="product-original">KShs 180</span> <span class="product-price">KShs 119<small>.99</small></span></div><div class="stock-status">Only 4 left</div><div class="shipping-info">🚚 Free returns</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 3,200+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🛑 Only 5 Left</span></div></div>
+      <!-- Card 5 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-blender"></i></div><div class="badge-row"><span class="badge">🎁 Free Gift</span></div><div class="rating">★★★★☆ <span>(432 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">NutriBullet Pro</div><div><span class="product-original">KShs 120</span> <span class="product-price">KShs 79<small>.99</small></span></div><div class="stock-status">✅ In stock</div><div class="shipping-info">🚚 KShs 7.99</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 5,800+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span></div></div>
+      <!-- Card 6 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-bicycle"></i></div><div class="badge-row"><span class="badge">💝 Donated</span></div><div class="rating">★★★★☆ <span>(76 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Kids bike · refurbished</div><div><span class="product-original">KShs 85</span> <span class="product-price">KShs 29<small>.99</small></span></div><div class="stock-status">2 left</div><div class="shipping-info">🚚 Local only</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 650+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span></div></div>
+    </section>
+
+    <div class="section-title"><i class="fas fa-history"></i> Recently Viewed</div>
+    <section class="product-grid">
+      <!-- Card 1 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-tshirt"></i></div><div class="badge-row"><span class="badge flash">🔥 DISCOUNT</span></div><div class="rating">★★★☆☆ <span>(53 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Levi's jeans · 32W</div><div><span class="product-original">KShs 79</span> <span class="product-price">KShs 39<small>.99</small></span></div><div class="stock-status">Only 3 left</div><div class="shipping-info">🚚 KShs 5.99</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 1,100+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">⚡ Same-Day Dispatch</span></div></div>
+      <!-- Card 2 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-watch"></i></div><div class="badge-row"><span class="badge flash">⚡ FLASH</span></div><div class="rating">★★★★☆ <span>(897 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Garmin Venu 2</div><div><span class="product-original">KShs 399</span> <span class="product-price">KShs 279<small>.00</small></span></div><div class="stock-status">⏳ 4h left</div><div class="shipping-info">⚡ Free shipping</div><div class="card-footer"><button class="cta-small">Buy now</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 3,900+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🔥 Flash Deal Ends Soon</span></div></div>
+      <!-- Card 3 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-tools"></i></div><div class="badge-row"><span class="badge">🆕 New</span><span class="badge">🎟️ Coupon</span></div><div class="rating">★★★★☆ <span>(204 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">DeWalt drill set</div><div><span class="product-original">KShs 199</span> <span class="product-price">KShs 139<small>.99</small></span></div><div class="stock-status">✅ In stock</div><div class="shipping-info">🚚 KShs 9.99</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 2,500+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span></div></div>
+      <!-- Card 4 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-ring"></i></div><div class="badge-row"><span class="badge">💎 Treasure Deal</span></div><div class="rating">★★★★★ <span>(1.5k reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Silver engagement ring</div><div><span class="product-original">KShs 299</span> <span class="product-price">KShs 149<small>.99</small></span></div><div class="stock-status">Only 1 left</div><div class="shipping-info">⚡ Gift wrap</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 850+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🚀 Priority Shipping Activated</span></div></div>
+      <!-- Card 5 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-cat"></i></div><div class="badge-row"><span class="badge">💝 Donated</span></div><div class="rating">★★★★☆ <span>(89 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Automatic cat feeder</div><div><span class="product-original">KShs 60</span> <span class="product-price">KShs 24<small>.99</small></span></div><div class="stock-status">2 left</div><div class="shipping-info">🚚 KShs 4.99</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 320+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span></div></div>
+      <!-- Card 6 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-dumbbell"></i></div><div class="badge-row"><span class="badge">🏆 Best Seller</span></div><div class="rating">★★★★★ <span>(2.2k reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Adjustable dumbbells</div><div><span class="product-original">KShs 150</span> <span class="product-price">KShs 89<small>.99</small></span></div><div class="stock-status">✅ In stock</div><div class="shipping-info">🚚 Free shipping</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 9,400+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🎯 Editor’s Choice</span></div></div>
+    </section>
+
+    <div class="section-title"><i class="fas fa-heart"></i> You May Like</div>
+    <section class="product-grid">
+      <!-- Card 1 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-umbrella"></i></div><div class="badge-row"><span class="badge">🎁 Free Gift</span></div><div class="rating">★★★☆☆ <span>(119 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Smart umbrella · never lost</div><div><span class="product-original">KShs 45</span> <span class="product-price">KShs 19<small>.99</small></span></div><div class="stock-status">Only 5 left</div><div class="shipping-info">🚚 KShs 3.99</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 400+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🕒 Next-Day Delivery Available</span></div></div>
+      <!-- Card 2 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-robot"></i></div><div class="badge-row"><span class="badge flash">⚡ FLASH</span></div><div class="rating">★★★★☆ <span>(765 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Robot vacuum · refurb</div><div><span class="product-original">KShs 220</span> <span class="product-price">KShs 119<small>.00</small></span></div><div class="stock-status">⏳ 2h left</div><div class="shipping-info">🚚 Free shipping</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 1,800+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">🔥 Hot Right Now</span></div></div>
+      <!-- Card 3 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-couch"></i></div><div class="badge-row"><span class="badge flash">🔥 DISCOUNT</span></div><div class="rating">★★★★☆ <span>(432 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Foldable sofa bed</div><div><span class="product-original">KShs 300</span> <span class="product-price">KShs 179<small>.99</small></span></div><div class="stock-status">✅ In stock</div><div class="shipping-info">🚚 Oversized item</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 2,200+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">⚡ Arrives in 2–3 Days</span></div></div>
+      <!-- Card 4 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-headphones"></i></div><div class="badge-row"><span class="badge">🆕 New</span><span class="badge">🎟️ Coupon</span></div><div class="rating">★★★★★ <span>(1.1k reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Bose QC45</div><div><span class="product-original">KShs 329</span> <span class="product-price">KShs 229<small>.99</small></span></div><div class="stock-status">Only 7 left</div><div class="shipping-info">⚡ Free shipping</div><div class="card-footer"><button class="cta-small">Buy now</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 4,100+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="urgency-hook">💎 Editor’s Choice</span></div></div>
+      <!-- Card 5 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-baby"></i></div><div class="badge-row"><span class="badge">💝 Donated</span></div><div class="rating">★★★★☆ <span>(211 reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">Baby stroller · good cond</div><div><span class="product-original">KShs 140</span> <span class="product-price">KShs 39<small>.99</small></span></div><div class="stock-status">1 left</div><div class="shipping-info">🚚 Local pickup</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 550+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span></div></div>
+      <!-- Card 6 -->
+      <div class="product-card"><div class="product-img"><i class="fas fa-tv"></i></div><div class="badge-row"><span class="badge">🏆 Best Seller</span></div><div class="rating">★★★★★ <span>(5.6k reviews)</span></div><div style="font-size:13px;margin-bottom:3px;">4K TV 50"</div><div><span class="product-original">KShs 500</span> <span class="product-price">KShs 379<small>.99</small></span></div><div class="stock-status">✅ In stock</div><div class="shipping-info">🚚 Free shipping</div><div class="card-footer"><button class="cta-small">Add to cart</button><i class="fas fa-comment-dots chat-icon"></i></div><div class="badge-row"><span class="social-proof">🔥 8,300+ Sold</span><span class="trust-badge">🛡️ Verified Seller</span><span class="shipping-hook">🚀 Priority Shipping Activated</span></div></div>
+    </section>
+
+    <section class="promise-box">
+      <div class="promise-text">
+        <h3><i class="fas fa-check-circle" style="color:var(--orange)"></i> The BeiDu Promise</h3>
+        <p>List for free, sell with confidence. 30‑day buyback on select items.</p>
+        <p style="font-size:12px;opacity:0.72;margin-top:4px;">Only 2% final value fee · no listing fees</p>
+      </div>
+      <div class="promise-badge">🔒 30‑day guarantee</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">BeiDu.com</div>
+          <p>The smart way to recover · social e‑commerce with a heart.</p>
+          <div class="app-icons"><i class="fab fa-apple"></i><i class="fab fa-android"></i></div>
+        </div>
+        <div>
+          <h4>Sellers</h4>
+          <ul class="footer-links">
+            <li><a href="#">Start selling</a></li><li><a href="#">Seller fees (2%)</a></li><li><a href="#">Promoter program</a></li><li><a href="#">BeiDu promise</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Buyers</h4>
+          <ul class="footer-links">
+            <li><a href="#">Discount Thursday</a></li><li><a href="#">Flash auctions</a></li><li><a href="#">Treasure hunt</a></li><li><a href="#">Gift with purchase</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul class="footer-links">
+            <li><a href="#">Donate items</a></li><li><a href="#">Pickup points</a></li><li><a href="#">Volunteer</a></li><li><a href="#">Success stories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Get Deals</h4>
+          <div class="newsletter">
+            <input type="email" placeholder="Your email">
+            <button class="subscribe-btn">Subscribe</button>
+          </div>
+          <div class="social" style="margin-top:18px;">
+            <i class="fab fa-instagram"></i><i class="fab fa-facebook"></i><i class="fab fa-twitter"></i>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="copyright">© 2025 BeiDu.com (BeiDu.com concept) · All reversed · Privacy · Terms · Sitemap</div>
+    </div>
+  </footer>
+
+  <div class="floating-toolbar">
+    <i class="fas fa-shopping-cart"></i>
+    <i class="fas fa-envelope"></i>
+    <i class="fas fa-ticket-alt"></i>
+    <i class="fas fa-pencil-alt"></i>
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+  </div>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <div class="account-drawer" id="accountDrawer">
+    <div class="drawer-header">
+      <i class="fas fa-user-circle"></i>
+      <button class="sign-in-btn">Sign in</button>
+      <span class="register-link">Register</span>
+    </div>
+    <ul class="drawer-menu">
+      <li><i class="fas fa-box"></i> My Orders</li>
+      <li><i class="fas fa-coins"></i> My Coins</li>
+      <li><i class="fas fa-comment-dots"></i> Message Center</li>
+      <li><i class="fas fa-credit-card"></i> Payment</li>
+      <li><i class="fas fa-heart"></i> Wish List</li>
+      <li><i class="fas fa-ticket-alt"></i> My Coupons</li>
+      <li><i class="fas fa-cog"></i> Settings</li>
+      <li><i class="fas fa-briefcase"></i> BeiDu Business</li>
+    </ul>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="region-modal">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <h3>Localization Settings</h3>
+      <div class="region-row">
+        <label>Ship to</label>
+        <select class="region-select">
+          <option>🇰🇪 Kenya</option><option>🇺🇬 Uganda</option><option>🇹🇿 Tanzania</option>
+          <option>🇧🇮 Burundi</option><option>🇨🇩 DRC</option><option>🇿🇦 South Africa</option>
+          <option>🇳🇬 Nigeria</option><option>🇬🇭 Ghana</option><option>🇺🇸 USA</option>
+          <option>🇬🇧 Britain</option><option>🇨🇳 China</option>
+        </select>
+      </div>
+      <div class="region-row">
+        <label>Language</label>
+        <select class="region-select"><option>English</option><option>Français</option><option>中文</option></select>
+      </div>
+      <div class="region-row">
+        <label>Currency</label>
+        <select class="region-select"><option>KES (Shilling)</option><option>USD ($)</option><option>EUR (€)</option></select>
+      </div>
+      <button class="save-btn">Save preferences</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const slides = document.querySelectorAll('.banner-slide');
+      const dotsContainer = document.getElementById('bannerDots');
+      const prev = document.getElementById('prevArrow');
+      const next = document.getElementById('nextArrow');
+      const slidesArray = Array.from(slides);
+      let currentIndex = 0, timer;
+      const durations = [5000, 3000, 2000, 3000];
+
+      slidesArray.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.classList.add('dot');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      });
+      const dots = document.querySelectorAll('.dot');
+
+      function updateDots() { dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex)); }
+
+      function goToSlide(index) {
+        if (index < 0) index = slidesArray.length - 1;
+        if (index >= slidesArray.length) index = 0;
+        currentIndex = index;
+        document.getElementById('bannerSlides').style.transform = `translateX(-${currentIndex * 100}%)`;
+        updateDots();
+        resetTimer();
+      }
+
+      function resetTimer() {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => goToSlide(currentIndex + 1), durations[currentIndex % durations.length]);
+      }
+
+      prev.addEventListener('click', () => goToSlide(currentIndex - 1));
+      next.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+      const banner = document.querySelector('.ad-banner');
+      banner.addEventListener('mouseenter', () => clearTimeout(timer));
+      banner.addEventListener('mouseleave', resetTimer);
+
+      goToSlide(0);
+    })();
+  </script>
+
+  <script>
+    document.querySelectorAll('.chat-icon').forEach(icon => {
+      icon.addEventListener('click', () => alert('Chat with owner (demo) – would open messenger.'));
+    });
+  </script>
+
+  <script>
+    const userIcon = document.getElementById('userIcon');
+    const drawer = document.getElementById('accountDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+    userIcon.addEventListener('click', () => { drawer.classList.add('open'); overlay.classList.add('active'); });
+    overlay.addEventListener('click', () => { drawer.classList.remove('open'); overlay.classList.remove('active'); });
+
+    const regionTrigger = document.getElementById('regionTrigger');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const closeModal = document.getElementById('closeModal');
+    regionTrigger.addEventListener('click', () => modalOverlay.classList.add('active'));
+    closeModal.addEventListener('click', () => modalOverlay.classList.remove('active'));
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) modalOverlay.classList.remove('active'); });
+
+    document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
